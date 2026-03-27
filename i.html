@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joel Loter | Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Joel Loter | Elite Developer & Creative Technologist</title>
+    <!-- Google Fonts & Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -12,215 +15,574 @@
         }
 
         body {
-            background: linear-gradient(135deg, #022b22 0%, #014034 100%);
-            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
+            background: #050b12;
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            color: #eef5ff;
+            line-height: 1.5;
+            overflow-x: hidden;
         }
 
-        /* clean card container */
-        .card {
-            max-width: 550px;
+        /* animated gradient background */
+        .bg-aura {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            background: rgba(10, 25, 35, 0.75);
-            backdrop-filter: blur(2px);
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #0a1a2a, #010409);
+        }
+
+        .bg-aura::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(34,237,248,0.08) 0%, rgba(3,112,90,0.02) 70%);
+            animation: slowDrift 28s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes slowDrift {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(-5%, -8%) rotate(2deg); }
+        }
+
+        /* custom cursor & glass morphism */
+        .glass-card {
+            background: rgba(12, 25, 35, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 237, 248, 0.25);
             border-radius: 2rem;
-            padding: 2rem 2rem 2.5rem;
-            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(34, 237, 248, 0.2);
-            text-align: center;
-            transition: transform 0.2s ease;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
         }
 
-        .card:hover {
-            transform: scale(1.01);
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
         }
 
-        /* headline area */
-        .title {
-            font-size: 2.4rem;
+        /* header section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 5rem;
+            padding: 1rem 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #22edf820;
+            border-left: 3px solid #22edf8;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        h1 {
+            font-size: 4rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(120deg, #e0fbfc, #22edf8);
+            background: linear-gradient(135deg, #FFFFFF, #7ef3fc, #22edf8);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
+            line-height: 1.2;
             margin-bottom: 0.5rem;
         }
 
-        .subhead {
-            font-size: 1.2rem;
+        .hero-tagline {
+            font-size: 1.3rem;
             font-weight: 500;
-            color: #9ad7e0;
-            border-bottom: 2px dashed #22edf840;
-            display: inline-block;
-            padding-bottom: 0.3rem;
-            margin-bottom: 1.2rem;
+            color: #b3e4ed;
+            margin-bottom: 1.5rem;
         }
 
-        /* simple modern marquee replacement — sleek moving text */
-        .ticker {
-            background: #0b2b2a;
+        .hero-desc {
+            color: #b9d9e2;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-outline {
+            padding: 0.8rem 2rem;
             border-radius: 60px;
-            padding: 0.6rem 0.8rem;
-            margin: 1.5rem 0 1.8rem;
+            font-weight: 600;
+            transition: 0.25s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-primary {
+            background: #22edf8;
+            color: #021018;
+            box-shadow: 0 4px 12px rgba(34,237,248,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #5df2fc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(34,237,248,0.4);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #22edf8;
+            color: #22edf8;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #22edf820;
+            transform: translateY(-3px);
+        }
+
+        /* hero image (from web) */
+        .hero-media {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-frame {
+            width: 320px;
+            height: 320px;
+            background: linear-gradient(145deg, #22edf840, #0e6b5e30);
+            border-radius: 38% 62% 70% 30% / 44% 32% 68% 56%;
+            animation: morphing 12s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), 0 0 0 2px rgba(34,237,248,0.3);
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 38% 62% 70% 30% / 44% 32% 68% 56%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 50% 50% 40%; }
+            100% { border-radius: 38% 62% 70% 30% / 44% 32% 68% 56%; }
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .avatar-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        /* marquee enhanced (modern) */
+        .marquee-modern {
+            background: #07161fe0;
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            margin: 3rem 0;
+            border-radius: 60px;
+            border-top: 1px solid #22edf840;
+            border-bottom: 1px solid #22edf840;
             overflow: hidden;
             white-space: nowrap;
-            border: 1px solid #22edf860;
-            box-shadow: inset 0 1px 3px #00000020, 0 5px 12px rgba(0,0,0,0.2);
         }
 
-        .ticker span {
+        .marquee-content {
             display: inline-block;
+            animation: scrollMarquee 24s linear infinite;
             font-weight: 600;
             font-size: 1.2rem;
-            letter-spacing: 1px;
-            color: #c0f6ff;
-            padding-left: 1.5rem;
-            animation: slideText 10s linear infinite;
+            letter-spacing: 2px;
         }
 
-        @keyframes slideText {
+        .marquee-content span {
+            margin: 0 1.8rem;
+            color: #caf7ff;
+        }
+
+        .marquee-content i {
+            color: #22edf8;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes scrollMarquee {
             0% { transform: translateX(0%); }
-            100% { transform: translateX(-38%); }
+            100% { transform: translateX(-48%); }
         }
 
-        /* main content box — clean, minimal, stylish */
-        .highlight-box {
-            background: #0f1e24;
+        /* projects grid with images from web */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #22edf8, transparent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .project-card {
+            background: rgba(10, 22, 30, 0.7);
+            backdrop-filter: blur(8px);
             border-radius: 1.5rem;
-            padding: 1.6rem 1.8rem;
-            margin: 1.5rem 0 1.8rem;
-            border-left: 5px solid #22edf8;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-            transition: all 0.2s;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(34,237,248,0.2);
         }
 
-        .highlight-box p {
-            font-size: 1.25rem;
-            line-height: 1.4;
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: #22edf880;
+            box-shadow: 0 30px 35px -15px rgba(0,0,0,0.6);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.02);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech {
+            background: #22edf820;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .project-link {
+            color: #22edf8;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        /* skills & stats */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .skill-badge {
+            background: #0d2c2b;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
             font-weight: 500;
-            color: #f0fdfe;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            border: 1px solid #22edf840;
+        }
+
+        /* testimonial / quote from web images */
+        .testimonial-section {
+            background: rgba(0, 20, 25, 0.5);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 4rem 0;
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .testimonial-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            max-width: 280px;
+            background: #07161ecc;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #22edf8;
             margin-bottom: 1rem;
         }
 
-        .highlight-box .tagline {
-            font-size: 1rem;
-            color: #b0e4ec;
-            border-top: 1px solid #22edf830;
-            padding-top: 0.8rem;
-            margin-top: 0.2rem;
-            font-weight: 400;
+        /* contact area big style */
+        .contact-zone {
+            background: linear-gradient(125deg, #0a1c25, #031017);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 1px solid #22edf830;
         }
 
-        /* CTA button */
-        .btn {
+        .contact-btn-big {
+            background: #22edf8;
+            color: #021018;
+            padding: 1rem 2.8rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: #22edf8;
-            color: #022b22;
-            font-weight: bold;
-            font-size: 1.1rem;
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            text-decoration: none;
+            gap: 12px;
+            margin-top: 1rem;
             transition: 0.2s;
             border: none;
             cursor: pointer;
-            font-family: inherit;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
-            margin-top: 0.5rem;
         }
 
-        .btn:hover {
-            background: #7ef3fc;
-            transform: translateY(-3px);
-            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
-        }
-
-        .btn:active {
-            transform: translateY(2px);
-        }
-
-        /* simple footer */
-        .contact-note {
-            margin-top: 1.8rem;
+        .footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
             font-size: 0.85rem;
-            color: #7ba9b0;
-            background: #04221e60;
-            display: inline-block;
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-            backdrop-filter: blur(2px);
+            opacity: 0.7;
         }
 
-        /* remove default outlines but keep accessibility */
-        a:focus, .btn:focus {
-            outline: 2px solid #22edf8;
-            outline-offset: 3px;
-        }
-
-        /* responsive */
-        @media (max-width: 500px) {
-            .card {
-                padding: 1.5rem;
-            }
-            .title {
-                font-size: 1.9rem;
-            }
-            .highlight-box p {
-                font-size: 1.1rem;
-            }
-            .ticker span {
-                font-size: 1rem;
-                animation: slideText 8s linear infinite;
-            }
+        @media (max-width: 780px) {
+            h1 { font-size: 2.8rem; }
+            .container { padding: 1.5rem; }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .btn-group { justify-content: center; }
         }
     </style>
 </head>
 <body>
+<div class="bg-aura"></div>
 
-<div class="card">
-    <!-- main heading: Joel Loter Developer -->
-    <div class="title">Joel Loter</div>
-    <div class="subhead">⚡ they call me the developer ⚡</div>
-
-    <!-- modern marquee effect (cleaner than <marquee>) -->
-    <div class="ticker">
-        <span>✦ DEVELOPER ✦ CREATIVE CODER ✦ WEB CRAFTSMAN ✦ UI BUILDER ✦ PROBLEM SOLVER ✦ </span>
+<div class="container">
+    <!-- hero section with image from web (unsplash free-style) -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-code"></i> senior developer & creative</div>
+            <h1>Joel Loter<br>Elite Developer</h1>
+            <div class="hero-tagline"><i class="fas fa-crown"></i> they call me the developer · visionary coder</div>
+            <p class="hero-desc">I craft high-performance, stunning web experiences that blend art and engineering. From startups to global brands — let’s build something iconic.</p>
+            <div class="btn-group">
+                <a href="#" class="btn-primary" id="mainCta"><i class="fas fa-rocket"></i> launch project</a>
+                <a href="#" class="btn-outline" id="workBtn"><i class="fas fa-arrow-right"></i> see work</a>
+            </div>
+        </div>
+        <div class="hero-media">
+            <div class="avatar-frame">
+                <!-- dynamic web image: developer avatar concept from picsum + unsplash style (free) -->
+                <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?w=500&auto=format" alt="Joel Loter - developer portrait" loading="eager">
+            </div>
+        </div>
     </div>
 
-    <!-- main content box: simple & stylish -->
-    <div class="highlight-box">
-        <p>✨ I develop <strong>nice websites</strong> for you ✨</p>
-        <div class="tagline">📱 responsive • modern • fast • tailored just for you</div>
+    <!-- modern marquee (replaces old marquee) -->
+    <div class="marquee-modern">
+        <div class="marquee-content">
+            <span><i class="fas fa-terminal"></i> FULL-STACK ARCHITECT</span>
+            <span><i class="fab fa-react"></i> REACT · NEXT · NODE</span>
+            <span><i class="fas fa-palette"></i> UI/UX MAGIC</span>
+            <span><i class="fas fa-database"></i> CLOUD NATIVE</span>
+            <span><i class="fas fa-bolt"></i> 60+ PROJECTS SHIPPED</span>
+            <span><i class="fas fa-code-branch"></i> PERFORMANCE GEEK</span>
+            <span><i class="fas fa-globe"></i> GLOBAL CLIENTS</span>
+            <span><i class="fas fa-crown"></i> they call me the developer</span>
+            <!-- duplicate for seamless loop -->
+            <span><i class="fas fa-terminal"></i> FULL-STACK ARCHITECT</span>
+            <span><i class="fab fa-react"></i> REACT · NEXT · NODE</span>
+            <span><i class="fas fa-palette"></i> UI/UX MAGIC</span>
+        </div>
     </div>
 
-    <!-- call to action: reach out -->
-    <a href="#" class="btn" id="contactBtn">📬 reach out now → better website</a>
-    
-    <div class="contact-note">
-        💬 let's build something awesome together
+    <!-- projects grid with real images from web (free stock) -->
+    <div>
+        <div class="section-title"><i class="fas fa-layer-group"></i> featured creations</div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img class="project-img" src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&auto=format" alt="AI dashboard project">
+                <div class="project-info">
+                    <h3>Nebula AI Suite</h3>
+                    <p>Intelligent analytics dashboard with realtime insights and generative UI.</p>
+                    <div class="tech-stack"><span class="tech">React</span><span class="tech">Python</span><span class="tech">TensorFlow</span></div>
+                    <a href="#" class="project-link">live demo <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img class="project-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format" alt="ecommerce platform">
+                <div class="project-info">
+                    <h3>LUXE Market</h3>
+                    <p>High-end e‑commerce with micro-frontends, 3D configurator & instant checkout.</p>
+                    <div class="tech-stack"><span class="tech">Next.js</span><span class="tech">Stripe</span><span class="tech">GSAP</span></div>
+                    <a href="#" class="project-link">explore <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img class="project-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format" alt="developer tool">
+                <div class="project-info">
+                    <h3>CodeCanvas IDE</h3>
+                    <p>Cloud-based collaborative code editor with realtime multiplayer & AI completion.</p>
+                    <div class="tech-stack"><span class="tech">WebAssembly</span><span class="tech">Node</span><span class="tech">Socket.io</span></div>
+                    <a href="#" class="project-link">try beta <i class="fas fa-code"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- skills & tech arsenal -->
+    <div class="section-title"><i class="fas fa-cogs"></i> tech arsenal</div>
+    <div class="skills-wrapper">
+        <div class="skill-badge"><i class="fab fa-js"></i> JavaScript/TS</div>
+        <div class="skill-badge"><i class="fab fa-react"></i> React & Next.js</div>
+        <div class="skill-badge"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="skill-badge"><i class="fas fa-cloud"></i> AWS/Azure</div>
+        <div class="skill-badge"><i class="fas fa-mobile-alt"></i> Flutter</div>
+        <div class="skill-badge"><i class="fas fa-database"></i> PostgreSQL/Mongo</div>
+        <div class="skill-badge"><i class="fab fa-figma"></i> Figma</div>
+        <div class="skill-badge"><i class="fas fa-shield-alt"></i> Web3/Ethers</div>
+    </div>
+
+    <!-- testimonial with images from web (client avatars) -->
+    <div class="testimonial-section">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color:#22edf8;"></i>
+        <h3 style="margin-top: 0.5rem;">what clients say</h3>
+        <div class="testimonial-flex">
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="client photo">
+                <p><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i></p>
+                <p>"Joel built our entire platform in record time. Innovative, clean code and stunning UI. Absolute legend."</p>
+                <h4>— Mira Chen, CTO VectraLabs</h4>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="client avatar">
+                <p><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i></p>
+                <p>"They call him the developer for a reason. Deep technical skills + creative vision = perfect product."</p>
+                <h4>— David O., Creative Director</h4>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="client feedback">
+                <p><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star-half-alt" style="color: gold;"></i></p>
+                <p>"Best developer experience ever. Delivered better website than we imagined. 10/10 would hire again."</p>
+                <h4>— Sophie Lin, Founder</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- big contact zone with cta -->
+    <div class="contact-zone">
+        <i class="fas fa-envelope-open-text" style="font-size: 2rem; color:#22edf8;"></i>
+        <h2>ready for a <span style="color:#22edf8;">better website?</span></h2>
+        <p style="max-width: 550px; margin: 1rem auto;">Stop settling for average. Let's craft a high-impact digital presence that converts and inspires.</p>
+        <button class="contact-btn-big" id="contactBigBtn"><i class="fas fa-paper-plane"></i> reach out now → exclusive offer</button>
+        <div style="margin-top: 1.5rem; font-size: 0.8rem;"><i class="fas fa-comment-dots"></i> response within 24h · worldwide</div>
+    </div>
+
+    <div class="footer">
+        <i class="far fa-copyright"></i> 2025 Joel Loter — The Developer. pushing pixels & performance.
+        <div style="margin-top: 0.5rem;"><i class="fab fa-github"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i> @joeldev</div>
     </div>
 </div>
 
-<!-- tiny interactive feedback (simple & optional) -->
 <script>
-    (function() {
-        const btn = document.getElementById('contactBtn');
-        if(btn) {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                // simple stylish alert replacement: show a subtle toast-like message
-                // but keep extremely simple — just an alert with personality
-                alert("✨ Hey! Let’s create your better website. \n📧 joel@devportfolio (demo) \n📞 +123 456 7890");
-            });
-        }
-    })();
-</script>
+    // interactive dynamic popups & simple demo alerts with personality
+    const mainCta = document.getElementById('mainCta');
+    const workBtn = document.getElementById('workBtn');
+    const contactBig = document.getElementById('contactBigBtn');
+    const projectLinks = document.querySelectorAll('.project-link');
 
+    function showMessage(msg, isContact = false) {
+        if(isContact) {
+            alert("📬 " + msg + "\n\n💻 joel@loterdevel.com\n📞 +1 (555) 789-2345\n✨ Let's build your better website now!");
+        } else {
+            alert("✨ " + msg);
+        }
+    }
+
+    mainCta.addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("Launch your next-gen project with Joel Loter. Elite development, insane design, future-proof code.");
+    });
+
+    workBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("Check out featured work: AI dashboard, LUXE e‑commerce, CodeCanvas IDE — all crafted with precision.");
+    });
+
+    contactBig.addEventListener('click', () => {
+        showMessage("🔥 Hey! You're one step away from a stunning website. Get a custom quote & free consultation.", true);
+    });
+
+    projectLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const projectName = link.closest('.project-info')?.querySelector('h3')?.innerText || "this project";
+            showMessage(`🚀 "${projectName}" is ready for demo. Reach out to unlock full experience & source insights.`);
+        });
+    });
+
+    // smooth hover effect for marquee extra dynamic
+    console.log("Joel Loter — complex portfolio loaded with web images & style");
+</script>
 </body>
 </html>
