@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Loter | Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #022b22 0%, #014034 100%);
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* clean card container */
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(10, 25, 35, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(34, 237, 248, 0.2);
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* headline area */
+        .title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #e0fbfc, #22edf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #9ad7e0;
+            border-bottom: 2px dashed #22edf840;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* simple modern marquee replacement — sleek moving text */
+        .ticker {
+            background: #0b2b2a;
+            border-radius: 60px;
+            padding: 0.6rem 0.8rem;
+            margin: 1.5rem 0 1.8rem;
+            overflow: hidden;
+            white-space: nowrap;
+            border: 1px solid #22edf860;
+            box-shadow: inset 0 1px 3px #00000020, 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .ticker span {
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: #c0f6ff;
+            padding-left: 1.5rem;
+            animation: slideText 10s linear infinite;
+        }
+
+        @keyframes slideText {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-38%); }
+        }
+
+        /* main content box — clean, minimal, stylish */
+        .highlight-box {
+            background: #0f1e24;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1.8rem;
+            margin: 1.5rem 0 1.8rem;
+            border-left: 5px solid #22edf8;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        .highlight-box p {
+            font-size: 1.25rem;
+            line-height: 1.4;
+            font-weight: 500;
+            color: #f0fdfe;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box .tagline {
+            font-size: 1rem;
+            color: #b0e4ec;
+            border-top: 1px solid #22edf830;
+            padding-top: 0.8rem;
+            margin-top: 0.2rem;
+            font-weight: 400;
+        }
+
+        /* CTA button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #22edf8;
+            color: #022b22;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #7ef3fc;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        /* simple footer */
+        .contact-note {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #7ba9b0;
+            background: #04221e60;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* remove default outlines but keep accessibility */
+        a:focus, .btn:focus {
+            outline: 2px solid #22edf8;
+            outline-offset: 3px;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .title {
+                font-size: 1.9rem;
+            }
+            .highlight-box p {
+                font-size: 1.1rem;
+            }
+            .ticker span {
+                font-size: 1rem;
+                animation: slideText 8s linear infinite;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- main heading: Joel Loter Developer -->
+    <div class="title">Joel Loter</div>
+    <div class="subhead">⚡ they call me the developer ⚡</div>
+
+    <!-- modern marquee effect (cleaner than <marquee>) -->
+    <div class="ticker">
+        <span>✦ DEVELOPER ✦ CREATIVE CODER ✦ WEB CRAFTSMAN ✦ UI BUILDER ✦ PROBLEM SOLVER ✦ </span>
+    </div>
+
+    <!-- main content box: simple & stylish -->
+    <div class="highlight-box">
+        <p>✨ I develop <strong>nice websites</strong> for you ✨</p>
+        <div class="tagline">📱 responsive • modern • fast • tailored just for you</div>
+    </div>
+
+    <!-- call to action: reach out -->
+    <a href="#" class="btn" id="contactBtn">📬 reach out now → better website</a>
+    
+    <div class="contact-note">
+        💬 let's build something awesome together
+    </div>
+</div>
+
+<!-- tiny interactive feedback (simple & optional) -->
+<script>
+    (function() {
+        const btn = document.getElementById('contactBtn');
+        if(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // simple stylish alert replacement: show a subtle toast-like message
+                // but keep extremely simple — just an alert with personality
+                alert("✨ Hey! Let’s create your better website. \n📧 joel@devportfolio (demo) \n📞 +123 456 7890");
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>
